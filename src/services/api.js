@@ -79,6 +79,8 @@ async function pedirConToken(url, metodo, datos) {
   const respuesta = await llamar(url, opciones)
   if (respuesta.status === 401 || respuesta.status === 403) {
     borrarSesion()
+    // avisa a AuthContext para que la pantalla también cierre la sesión
+    window.dispatchEvent(new Event('sesionExpirada'))
     throw new Error('Tu sesión expiró, vuelve a iniciar sesión')
   }
   return revisarRespuesta(respuesta)

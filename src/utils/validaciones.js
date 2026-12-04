@@ -33,3 +33,20 @@ export function fechaNoEsPasada(fecha) {
   const hoy = new Date().toISOString().slice(0, 10)
   return fecha >= hoy
 }
+
+// dominios de correo que pueden iniciar sesión o registrarse
+const dominiosPermitidos = ['@duoc.cl', '@profesor.duoc.cl', '@gmail.com', '@fjf.cl']
+
+export function validarDominio(correo) {
+  const texto = correo.trim().toLowerCase()
+  return dominiosPermitidos.some((dominio) => texto.endsWith(dominio))
+}
+
+// true si la fecha (AAAA-MM-DD) es después de hoy
+export function fechaEsFutura(fecha) {
+  const ahora = new Date()
+  const mes = String(ahora.getMonth() + 1).padStart(2, '0')
+  const dia = String(ahora.getDate()).padStart(2, '0')
+  const hoy = ahora.getFullYear() + '-' + mes + '-' + dia
+  return fecha > hoy
+}

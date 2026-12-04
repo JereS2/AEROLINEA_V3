@@ -16,7 +16,7 @@ function Checkout() {
   // si hay sesión iniciada, los datos del pasajero se completan solos
   const [datos, setDatos] = useState({
     nombre: usuario ? usuario.nombre : '',
-    apellidos: usuario ? usuario.apellido : '',
+    apellidos: '', // el backend no entrega el apellido por separado
     correo: usuario ? usuario.email : '',
     tarjeta: '',
     titular: '',
@@ -91,7 +91,7 @@ function Checkout() {
   }
 
   return (
-    <div className="container py-5">
+    <section className="container py-5">
       <h1 className="mb-1">Pago</h1>
       <p className="text-suave mb-4">Completa los datos del pasajero y de la tarjeta.</p>
 
@@ -154,7 +154,7 @@ function Checkout() {
           <ResumenReserva vuelo={vuelo} asientos={reserva.asientos} maletasBodega={reserva.maletasBodega} />
         </div>
       </div>
-    </div>
+    </section>
   )
 }
 
