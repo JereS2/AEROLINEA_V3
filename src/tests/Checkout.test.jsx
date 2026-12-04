@@ -28,7 +28,7 @@ describe('Checkout', () => {
   })
 
   it('con sesión iniciada completa solos los datos del pasajero', () => {
-    simularSesion({ id: 2, nombre: 'Pedro', apellido: 'Soto', email: 'pedro@correo.cl', rol: 'pasajero' })
+    simularSesion({ nombre: 'Pedro', email: 'pedro@correo.cl', rol: 'CLIENTE' })
     simularReserva(3, ['2A'])
     renderizarCheckout()
 

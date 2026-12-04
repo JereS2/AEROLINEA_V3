@@ -6,9 +6,9 @@ import App from '../App'
 import { AuthProvider } from '../context/AuthContext'
 import { ReservaProvider } from '../context/ReservaContext'
 import { agregarReserva, obtenerVuelos } from '../data/db'
-import { simularSesion } from './utilidadesTest'
+import { crearRespuesta, crearToken, simularSesion } from './utilidadesTest'
 
-const admin = { id: 1, nombre: 'Admin', apellido: 'FJF', email: 'admin@fjf.cl', rol: 'admin', fechaRegistro: '2026-08-01' }
+const admin = { nombre: 'Admin', email: 'admin@fjf.cl', rol: 'ADMIN' }
 
 // Renderiza la aplicación completa partiendo en una ruta
 function abrir(ruta) {
@@ -74,21 +74,48 @@ describe('Búsqueda de vuelos', () => {
 
 describe('Inicio de sesión', () => {
   it('el administrador entra y llega al dashboard', async () => {
+    // Preparar: el backend responde con un ADMIN
+    const datos = { token: crearToken(3600), rol: 'ADMIN', nombre: 'Admin', email: 'admin@fjf.cl' }
+    vi.spyOn(global, 'fetch').mockResolvedValue(crearRespuesta(200, datos))
+
+    // Actuar
     abrir('/login')
     await userEvent.type(screen.getByLabelText('Correo electrónico'), 'admin@fjf.cl')
     await userEvent.type(screen.getByLabelText('Contraseña'), 'admin123')
     await userEvent.click(screen.getByRole('button', { name: 'Ingresar' }))
 
-    expect(screen.getByText('Resumen general de FJF Airlines.')).toBeInTheDocument()
+    // Comprobar
+    expect(await screen.findByText('Resumen general de FJF Airlines.')).toBeInTheDocument()
   })
 
-  it('un pasajero entra y vuelve a la portada', async () => {
+  it('un vendedor entra y llega al dashboard', async () => {
+    // Preparar: el backend responde con un VENDEDOR
+    const datos = { token: crearToken(3600), rol: 'VENDEDOR', nombre: 'Vendedor', email: 'vendedor@fjf.cl' }
+    vi.spyOn(global, 'fetch').mockResolvedValue(crearRespuesta(200, datos))
+
+    // Actuar
     abrir('/login')
-    await userEvent.type(screen.getByLabelText('Correo electrónico'), 'pedro@correo.cl')
+    await userEvent.type(screen.getByLabelText('Correo electrónico'), 'vendedor@fjf.cl')
+    await userEvent.type(screen.getByLabelText('Contraseña'), 'vendedor123')
+    await userEvent.click(screen.getByRole('button', { name: 'Ingresar' }))
+
+    // Comprobar
+    expect(await screen.findByText('Resumen general de FJF Airlines.')).toBeInTheDocument()
+  })
+
+  it('un cliente entra y vuelve a la portada', async () => {
+    // Preparar: el backend responde con un CLIENTE
+    const datos = { token: crearToken(3600), rol: 'CLIENTE', nombre: 'Pedro', email: 'pedro@gmail.com' }
+    vi.spyOn(global, 'fetch').mockResolvedValue(crearRespuesta(200, datos))
+
+    // Actuar
+    abrir('/login')
+    await userEvent.type(screen.getByLabelText('Correo electrónico'), 'pedro@gmail.com')
     await userEvent.type(screen.getByLabelText('Contraseña'), '1234')
     await userEvent.click(screen.getByRole('button', { name: 'Ingresar' }))
 
-    expect(screen.getByText('Tu próximo viaje empieza aquí')).toBeInTheDocument()
+    // Comprobar
+    expect(await screen.findByText('Tu próximo viaje empieza aquí')).toBeInTheDocument()
   })
 })
 

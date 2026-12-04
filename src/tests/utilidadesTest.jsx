@@ -4,9 +4,27 @@ import { MemoryRouter, Route, Routes } from 'react-router-dom'
 import { AuthProvider } from '../context/AuthContext'
 import { ReservaProvider } from '../context/ReservaContext'
 
+// Crea un JWT falso que vence en los segundos indicados (negativo = ya vencido)
+export function crearToken(segundos) {
+  const exp = Math.floor(Date.now() / 1000) + segundos
+  return 'cabecera.' + btoa(JSON.stringify({ exp: exp })) + '.firma'
+}
+
 // Simula que un usuario ya inició sesión
 export function simularSesion(usuario) {
-  localStorage.setItem('usuarioActual', JSON.stringify(usuario))
+  localStorage.setItem('token', crearToken(3600))
+  localStorage.setItem('rol', usuario.rol)
+  localStorage.setItem('nombre', usuario.nombre)
+  localStorage.setItem('email', usuario.email)
+}
+
+// Crea una respuesta falsa del backend para usar con vi.spyOn(global, 'fetch')
+export function crearRespuesta(status, datos) {
+  return {
+    ok: status >= 200 && status < 300,
+    status: status,
+    text: async () => JSON.stringify(datos),
+  }
 }
 
 // Simula una reserva en curso (como el carrito de una tienda)

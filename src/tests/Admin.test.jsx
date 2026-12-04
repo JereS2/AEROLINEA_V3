@@ -66,9 +66,9 @@ describe('Navbar', () => {
   })
 
   it('con sesión de admin muestra su nombre y el acceso al panel', () => {
-    simularSesion({ id: 1, nombre: 'Admin', apellido: 'FJF', email: 'admin@fjf.cl', rol: 'admin' })
+    simularSesion({ nombre: 'Admin', email: 'admin@fjf.cl', rol: 'ADMIN' })
     renderizarPagina(<Navbar />)
-    expect(screen.getByText('Admin')).toBeInTheDocument()
+    expect(screen.getByText('Admin (ADMIN)')).toBeInTheDocument()
     expect(screen.getByText('Panel administrador')).toBeInTheDocument()
   })
 })

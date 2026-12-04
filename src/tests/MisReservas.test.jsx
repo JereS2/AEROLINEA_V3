@@ -5,7 +5,7 @@ import MisReservas from '../pages/tienda/MisReservas'
 import { agregarReserva, obtenerVueloPorId } from '../data/db'
 import { renderizarPagina, simularSesion } from './utilidadesTest'
 
-const pedro = { id: 2, nombre: 'Pedro', apellido: 'Soto', email: 'pedro@correo.cl', rol: 'pasajero' }
+const pedro = { nombre: 'Pedro', email: 'pedro@correo.cl', rol: 'CLIENTE' }
 
 function crearReservaDePedro() {
   agregarReserva({
