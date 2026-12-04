@@ -18,6 +18,22 @@ Cuentas de prueba:
 
 Pago simulado: cualquier tarjeta de 16 dígitos es aprobada, salvo las que terminan en `0000`, que se rechazan.
 
+## Configurar la URL del backend
+
+En local no hace falta configurar nada: el front usa `http://localhost`.
+
+Para desplegar en AWS se crea un archivo `.env.production` (hay un ejemplo en `.env.example`) antes de compilar:
+
+```
+VITE_API_HOST=http://IP_PUBLICA
+```
+
+```bash
+npm run build
+```
+
+La dirección va sin puerto y sin `/` al final. Si cambia la IP, hay que volver a correr `npm run build`.
+
 ## Estructura
 
 ```

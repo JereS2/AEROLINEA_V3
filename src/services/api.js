@@ -1,7 +1,9 @@
 // Conexión con el backend Spring Boot (un puerto por microservicio).
-const URL_AUTH = 'http://localhost:8082/api/v0/auth'
-const URL_PASAJES = 'http://localhost:8086/api/pasajes'
-const URL_AVIONES = 'http://localhost:8084/api/aviones'
+// VITE_API_HOST permite usar un backend remoto, si no existe se usa localhost.
+const HOST = import.meta.env.VITE_API_HOST || 'http://localhost'
+const URL_AUTH = `${HOST}:8082/api/v0/auth`
+const URL_PASAJES = `${HOST}:8086/api/pasajes`
+const URL_AVIONES = `${HOST}:8084/api/aviones`
 
 // ---------- FUNCIONES DE APOYO ----------
 
