@@ -1,9 +1,11 @@
 import { Link, useParams } from 'react-router-dom'
 import MapaAsientos from '../../components/MapaAsientos'
+import { useAuth } from '../../context/AuthContext'
 import { asientosDisponibles, nombreCiudad, obtenerDestinoPorId, obtenerReservas, obtenerVueloPorId } from '../../data/db'
 import { formatearFecha, formatearPrecio } from '../../utils/reserva'
 
 function MostrarVuelo() {
+  const { esAdmin } = useAuth()
   const { id } = useParams()
   const vuelo = obtenerVueloPorId(id)
 
@@ -15,13 +17,15 @@ function MostrarVuelo() {
   const reservas = obtenerReservas().filter((r) => r.vueloId === vuelo.id)
 
   return (
-    <div>
+    <section>
       <Link to="/admin/vuelos" className="small text-decoration-none">
         <i className="bi bi-arrow-left me-1"></i>Volver a vuelos
       </Link>
       <div className="d-flex justify-content-between align-items-center mt-2 mb-4">
         <h2 className="mb-0">Vuelo {vuelo.codigo}</h2>
-        <Link to={'/admin/vuelos/' + vuelo.id + '/editar'} className="btn btn-fjf btn-sm">Editar</Link>
+        {esAdmin && (
+          <Link to={'/admin/vuelos/' + vuelo.id + '/editar'} className="btn btn-fjf btn-sm">Editar</Link>
+        )}
       </div>
 
       <div className="row g-4">
@@ -76,7 +80,7 @@ function MostrarVuelo() {
           </div>
         </div>
       </div>
-    </div>
+    </section>
   )
 }
 

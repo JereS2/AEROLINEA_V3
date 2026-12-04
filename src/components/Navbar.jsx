@@ -3,7 +3,7 @@ import { useAuth } from '../context/AuthContext'
 import { useReserva } from '../context/ReservaContext'
 
 function Navbar() {
-  const { usuario, esAdmin, cerrarSesion } = useAuth()
+  const { usuario, esAdmin, esVendedor, cerrarSesion } = useAuth()
   const { reserva } = useReserva()
   const navigate = useNavigate()
 
@@ -57,12 +57,12 @@ function Navbar() {
                   data-bs-toggle="dropdown"
                 >
                   <i className="bi bi-person-circle me-1"></i>
-                  {usuario.nombre}
+                  {usuario.nombre} ({usuario.rol})
                 </button>
                 <ul className="dropdown-menu dropdown-menu-end">
                   <li><Link className="dropdown-item" to="/mis-reservas">Mis reservas</Link></li>
-                  {esAdmin && (
-                    <li><Link className="dropdown-item" to="/admin">Panel administrador</Link></li>
+                  {(esAdmin || esVendedor) && (
+                    <li><Link className="dropdown-item" to="/admin">{esAdmin ? 'Panel administrador' : 'Panel vendedor'}</Link></li>
                   )}
                   <li><hr className="dropdown-divider" /></li>
                   <li><button className="dropdown-item" onClick={salir}>Cerrar sesión</button></li>

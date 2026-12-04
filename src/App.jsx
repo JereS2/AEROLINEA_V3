@@ -31,6 +31,10 @@ import NuevoVuelo from './pages/admin/NuevoVuelo'
 import MostrarVuelo from './pages/admin/MostrarVuelo'
 import EditarVuelo from './pages/admin/EditarVuelo'
 import VuelosCriticos from './pages/admin/VuelosCriticos'
+import PasajesAdmin from './pages/admin/PasajesAdmin'
+import NuevoPasaje from './pages/admin/NuevoPasaje'
+import DetallePasaje from './pages/admin/DetallePasaje'
+import AvionesAdmin from './pages/admin/AvionesAdmin'
 import DestinosAdmin from './pages/admin/DestinosAdmin'
 import NuevoDestino from './pages/admin/NuevoDestino'
 import EditarDestino from './pages/admin/EditarDestino'
@@ -44,7 +48,9 @@ import Perfil from './pages/admin/Perfil'
 function LayoutTienda() {
   return (
     <>
-      <Navbar />
+      <header>
+        <Navbar />
+      </header>
       <main>
         <Outlet />
       </main>
@@ -77,24 +83,33 @@ function App() {
         <Route path="*" element={<NoEncontrada />} />
       </Route>
 
-      <Route path="/admin" element={<RutaProtegida soloAdmin><AdminLayout /></RutaProtegida>}>
+      {/* Panel: entran ADMIN y VENDEDOR */}
+      <Route path="/admin" element={<RutaProtegida rolesPermitidos={['ADMIN', 'VENDEDOR']}><AdminLayout /></RutaProtegida>}>
         <Route index element={<Dashboard />} />
         <Route path="reservas" element={<ReservasAdmin />} />
         <Route path="reservas/:codigo" element={<MostrarReserva />} />
         <Route path="vuelos" element={<VuelosAdmin />} />
-        <Route path="vuelos/nuevo" element={<NuevoVuelo />} />
         <Route path="vuelos/criticos" element={<VuelosCriticos />} />
         <Route path="vuelos/:id" element={<MostrarVuelo />} />
-        <Route path="vuelos/:id/editar" element={<EditarVuelo />} />
-        <Route path="destinos" element={<DestinosAdmin />} />
-        <Route path="destinos/nuevo" element={<NuevoDestino />} />
-        <Route path="destinos/:id/editar" element={<EditarDestino />} />
-        <Route path="usuarios" element={<UsuariosAdmin />} />
-        <Route path="usuarios/nuevo" element={<NuevoUsuario />} />
-        <Route path="usuarios/:id" element={<MostrarUsuario />} />
-        <Route path="usuarios/:id/editar" element={<EditarUsuario />} />
-        <Route path="reportes" element={<Reportes />} />
-        <Route path="perfil" element={<Perfil />} />
+        <Route path="pasajes" element={<PasajesAdmin />} />
+        <Route path="pasajes/:id" element={<DetallePasaje />} />
+
+        {/* Rutas exclusivas de ADMIN */}
+        <Route element={<RutaProtegida rolesPermitidos={['ADMIN']}><Outlet /></RutaProtegida>}>
+          <Route path="vuelos/nuevo" element={<NuevoVuelo />} />
+          <Route path="vuelos/:id/editar" element={<EditarVuelo />} />
+          <Route path="pasajes/nuevo" element={<NuevoPasaje />} />
+          <Route path="aviones" element={<AvionesAdmin />} />
+          <Route path="destinos" element={<DestinosAdmin />} />
+          <Route path="destinos/nuevo" element={<NuevoDestino />} />
+          <Route path="destinos/:id/editar" element={<EditarDestino />} />
+          <Route path="usuarios" element={<UsuariosAdmin />} />
+          <Route path="usuarios/nuevo" element={<NuevoUsuario />} />
+          <Route path="usuarios/:id" element={<MostrarUsuario />} />
+          <Route path="usuarios/:id/editar" element={<EditarUsuario />} />
+          <Route path="reportes" element={<Reportes />} />
+          <Route path="perfil" element={<Perfil />} />
+        </Route>
       </Route>
     </Routes>
   )

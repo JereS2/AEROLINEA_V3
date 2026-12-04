@@ -1,18 +1,25 @@
 import { Link } from 'react-router-dom'
+import { useAuth } from '../../context/AuthContext'
 import { obtenerReservas, obtenerUsuarios, obtenerVuelos, obtenerVuelosCriticos } from '../../data/db'
 import { formatearPrecio } from '../../utils/reserva'
 import { reservasConfirmadas, totalVendido } from '../../utils/reportes'
 
 const accesos = [
   { ruta: '/admin/reservas', icono: 'bi-receipt', titulo: 'Reservas', texto: 'Compras realizadas y sus boletas.' },
-  { ruta: '/admin/vuelos', icono: 'bi-airplane', titulo: 'Vuelos', texto: 'Crear, editar y eliminar vuelos.' },
-  { ruta: '/admin/destinos', icono: 'bi-geo-alt', titulo: 'Destinos', texto: 'Zonas que agrupan los vuelos.' },
-  { ruta: '/admin/usuarios', icono: 'bi-people', titulo: 'Usuarios', texto: 'Cuentas de pasajeros y administradores.' },
-  { ruta: '/admin/reportes', icono: 'bi-bar-chart', titulo: 'Reportes', texto: 'Ventas por destino y ocupación.' },
-  { ruta: '/admin/perfil', icono: 'bi-person', titulo: 'Perfil', texto: 'Datos de tu cuenta.' },
+  { ruta: '/admin/vuelos', icono: 'bi-airplane', titulo: 'Vuelos', texto: 'Listado de vuelos y su ocupación.' },
+  { ruta: '/admin/pasajes', icono: 'bi-ticket-perforated', titulo: 'Pasajes', texto: 'Pasajes registrados en el sistema.' },
+  { ruta: '/admin/aviones', icono: 'bi-airplane-engines', titulo: 'Aviones', texto: 'Flota de aviones y su estado.', soloAdmin: true },
+  { ruta: '/admin/destinos', icono: 'bi-geo-alt', titulo: 'Destinos', texto: 'Zonas que agrupan los vuelos.', soloAdmin: true },
+  { ruta: '/admin/usuarios', icono: 'bi-people', titulo: 'Usuarios', texto: 'Cuentas de pasajeros y administradores.', soloAdmin: true },
+  { ruta: '/admin/reportes', icono: 'bi-bar-chart', titulo: 'Reportes', texto: 'Ventas por destino y ocupación.', soloAdmin: true },
+  { ruta: '/admin/perfil', icono: 'bi-person', titulo: 'Perfil', texto: 'Datos de tu cuenta.', soloAdmin: true },
 ]
 
 function Dashboard() {
+  const { esAdmin } = useAuth()
+  // el vendedor no ve los accesos exclusivos del administrador
+  const accesosVisibles = accesos.filter((a) => esAdmin || !a.soloAdmin)
+
   const reservas = obtenerReservas()
   const confirmadas = reservasConfirmadas(reservas)
   const vuelos = obtenerVuelos()
@@ -27,7 +34,7 @@ function Dashboard() {
   ]
 
   return (
-    <div>
+    <section>
       <h2 className="mb-1">Dashboard</h2>
       <p className="text-suave mb-4">Resumen general de FJF Airlines.</p>
 
@@ -58,7 +65,7 @@ function Dashboard() {
       )}
 
       <div className="row g-3">
-        {accesos.map((a) => (
+        {accesosVisibles.map((a) => (
           <div className="col-sm-6 col-lg-4" key={a.ruta}>
             <Link to={a.ruta} className="tarjeta p-4 d-block text-decoration-none h-100">
               <i className={'bi ' + a.icono + ' fs-3 text-coral'}></i>
@@ -68,7 +75,7 @@ function Dashboard() {
           </div>
         ))}
       </div>
-    </div>
+    </section>
   )
 }
 

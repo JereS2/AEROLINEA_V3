@@ -1,10 +1,12 @@
 // EJEMPLO de listado con CRUD. Copiar este patrón para Destinos y Usuarios.
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
+import { useAuth } from '../../context/AuthContext'
 import { asientosDisponibles, eliminarVuelo, obtenerVuelos } from '../../data/db'
 import { formatearFecha, formatearPrecio } from '../../utils/reserva'
 
 function VuelosAdmin() {
+  const { esAdmin } = useAuth()
   const [vuelos, setVuelos] = useState(obtenerVuelos())
   const [mensaje, setMensaje] = useState('')
 
@@ -18,16 +20,18 @@ function VuelosAdmin() {
   }
 
   return (
-    <div>
+    <section>
       <div className="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-4">
         <h2 className="mb-0">Vuelos</h2>
         <div className="d-flex gap-2">
           <Link to="/admin/vuelos/criticos" className="btn btn-outline-danger btn-sm">
             <i className="bi bi-exclamation-triangle me-1"></i>Vuelos críticos
           </Link>
-          <Link to="/admin/vuelos/nuevo" className="btn btn-fjf btn-sm">
-            <i className="bi bi-plus-lg me-1"></i>Nuevo vuelo
-          </Link>
+          {esAdmin && (
+            <Link to="/admin/vuelos/nuevo" className="btn btn-fjf btn-sm">
+              <i className="bi bi-plus-lg me-1"></i>Nuevo vuelo
+            </Link>
+          )}
         </div>
       </div>
 
@@ -57,8 +61,12 @@ function VuelosAdmin() {
                 <td>{formatearPrecio(vuelo.precio)}</td>
                 <td className="text-end text-nowrap">
                   <Link to={'/admin/vuelos/' + vuelo.id} className="btn btn-outline-secondary btn-sm me-1">Ver</Link>
-                  <Link to={'/admin/vuelos/' + vuelo.id + '/editar'} className="btn btn-outline-primary btn-sm me-1">Editar</Link>
-                  <button className="btn btn-outline-danger btn-sm" onClick={() => eliminar(vuelo)}>Eliminar</button>
+                  {esAdmin && (
+                    <>
+                      <Link to={'/admin/vuelos/' + vuelo.id + '/editar'} className="btn btn-outline-primary btn-sm me-1">Editar</Link>
+                      <button className="btn btn-outline-danger btn-sm" onClick={() => eliminar(vuelo)}>Eliminar</button>
+                    </>
+                  )}
                 </td>
               </tr>
             ))}
@@ -66,7 +74,7 @@ function VuelosAdmin() {
         </table>
         {vuelos.length === 0 && <p className="text-center text-suave my-3">No hay vuelos registrados.</p>}
       </div>
-    </div>
+    </section>
   )
 }
 
