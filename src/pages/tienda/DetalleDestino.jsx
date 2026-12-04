@@ -18,7 +18,7 @@ function DetalleDestino() {
   }
 
   return (
-    <div className="container py-4">
+    <section className="container py-4">
       <div className="mb-4">
         <Link to="/destinos" className="small text-decoration-none text-coral mb-2 d-inline-block">
           &larr; Volver a todos los destinos
@@ -34,7 +34,7 @@ function DetalleDestino() {
 
       <h3 className="h4 mt-4 mb-3">Vuelos disponibles hacia {destino.nombre}</h3>
       <ListaVuelos vuelos={vuelos} />
-    </div>
+    </section>
   )
 }
 

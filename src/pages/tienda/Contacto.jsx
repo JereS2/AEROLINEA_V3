@@ -35,7 +35,7 @@ function Contacto() {
   }
 
   return (
-    <div className="container py-4">
+    <section className="container py-4">
       <div className="row justify-content-center">
         <div className="col-12 col-md-8 col-lg-6">
           <div className="tarjeta p-4 p-md-5">
@@ -99,7 +99,7 @@ function Contacto() {
           </div>
         </div>
       </div>
-    </div>
+    </section>
   )
 }
 

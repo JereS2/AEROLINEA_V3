@@ -17,7 +17,7 @@ function EditarUsuario() {
   }
 
   return (
-    <div>
+    <section>
       <Link to="/admin/usuarios" className="small text-decoration-none">
         <i className="bi bi-arrow-left me-1"></i>Volver a usuarios
       </Link>
@@ -25,7 +25,7 @@ function EditarUsuario() {
       <div className="tarjeta p-4">
         <FormularioUsuario usuarioInicial={usuario} onGuardar={guardar} />
       </div>
-    </div>
+    </section>
   )
 }
 

@@ -13,7 +13,7 @@ function MostrarUsuario() {
   const compras = obtenerReservasDeUsuario(usuario.email)
 
   return (
-    <div>
+    <section>
       <Link to="/admin/usuarios" className="small text-decoration-none">
         <i className="bi bi-arrow-left me-1"></i>Volver a usuarios
       </Link>
@@ -68,7 +68,7 @@ function MostrarUsuario() {
           </div>
         </div>
       </div>
-    </div>
+    </section>
   )
 }
 

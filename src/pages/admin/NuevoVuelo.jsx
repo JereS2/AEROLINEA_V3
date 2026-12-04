@@ -11,7 +11,7 @@ function NuevoVuelo() {
   }
 
   return (
-    <div>
+    <section>
       <Link to="/admin/vuelos" className="small text-decoration-none">
         <i className="bi bi-arrow-left me-1"></i>Volver a vuelos
       </Link>
@@ -19,7 +19,7 @@ function NuevoVuelo() {
       <div className="tarjeta p-4">
         <FormularioVuelo onGuardar={guardar} />
       </div>
-    </div>
+    </section>
   )
 }
 

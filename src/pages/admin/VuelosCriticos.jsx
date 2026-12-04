@@ -7,7 +7,7 @@ function VuelosCriticos() {
   const vuelos = obtenerVuelosCriticos()
 
   return (
-    <div>
+    <section>
       <Link to="/admin/vuelos" className="small text-decoration-none">
         <i className="bi bi-arrow-left me-1"></i>Volver a vuelos
       </Link>
@@ -35,7 +35,7 @@ function VuelosCriticos() {
         </table>
         {vuelos.length === 0 && <p className="text-center text-suave my-3">No hay vuelos críticos.</p>}
       </div>
-    </div>
+    </section>
   )
 }
 

@@ -17,7 +17,7 @@ function Vuelos() {
   }
 
   return (
-    <div className="container py-5">
+    <section className="container py-5">
       <h1 className="mb-1">Vuelos</h1>
       <p className="text-suave mb-4">Filtra por origen, destino o fecha.</p>
 
@@ -27,7 +27,7 @@ function Vuelos() {
 
       <p className="small text-suave">{vuelos.length} vuelos encontrados</p>
       <ListaVuelos vuelos={vuelos} />
-    </div>
+    </section>
   )
 }
 

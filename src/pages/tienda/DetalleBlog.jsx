@@ -16,7 +16,7 @@ function DetalleBlog() {
   }
 
   return (
-    <div className="container py-4">
+    <section className="container py-4">
       <div className="mb-4">
         <Link to="/blog" className="small text-decoration-none text-coral mb-2 d-inline-block">
           &larr; Volver a todos los artículos
@@ -28,12 +28,12 @@ function DetalleBlog() {
         <p className="lead text-suave">{articulo.resumen}</p>
       </div>
 
-      <div className="tarjeta p-4 p-md-5">
+      <article className="tarjeta p-4 p-md-5">
         <p style={{ whiteSpace: 'pre-line', lineHeight: '1.8' }}>
           {articulo.contenido}
         </p>
-      </div>
-    </div>
+      </article>
+    </section>
   )
 }
 

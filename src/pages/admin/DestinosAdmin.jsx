@@ -16,7 +16,7 @@ function DestinosAdmin() {
   }
 
   return (
-    <div>
+    <section>
       <div className="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-4">
         <h2 className="mb-0">Destinos</h2>
         <Link to="/admin/destinos/nuevo" className="btn btn-fjf btn-sm">
@@ -64,7 +64,7 @@ function DestinosAdmin() {
           <p className="text-center text-suave my-3">No hay destinos registrados.</p>
         )}
       </div>
-    </div>
+    </section>
   )
 }
 

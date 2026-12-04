@@ -19,7 +19,7 @@ function MisReservas() {
   }
 
   return (
-    <div className="container py-5">
+    <section className="container py-5">
       <h1 className="mb-1">Mis reservas</h1>
       <p className="text-suave mb-4">Revisa tus compras, descarga tu pase o cancela una reserva.</p>
 
@@ -79,7 +79,7 @@ function MisReservas() {
           </table>
         </div>
       )}
-    </div>
+    </section>
   )
 }
 

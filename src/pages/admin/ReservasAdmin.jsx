@@ -12,7 +12,7 @@ function ReservasAdmin() {
   }
 
   return (
-    <div>
+    <section>
       <div className="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-4">
         <h2 className="mb-0">Reservas</h2>
         <div className="d-flex align-items-center gap-2">
@@ -63,7 +63,7 @@ function ReservasAdmin() {
         </table>
         {reservas.length === 0 && <p className="text-center text-suave my-3">No hay reservas para mostrar.</p>}
       </div>
-    </div>
+    </section>
   )
 }
 

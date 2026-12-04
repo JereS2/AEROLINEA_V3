@@ -28,7 +28,7 @@ function DetalleVuelo() {
   }
 
   return (
-    <div className="container py-5">
+    <section className="container py-5">
       <Link to="/vuelos" className="small text-decoration-none">
         <i className="bi bi-arrow-left me-1"></i>Volver a vuelos
       </Link>
@@ -91,7 +91,7 @@ function DetalleVuelo() {
           </div>
         </div>
       </div>
-    </div>
+    </section>
   )
 }
 

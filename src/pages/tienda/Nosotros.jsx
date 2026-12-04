@@ -13,7 +13,7 @@ const cifras = [
 
 function Nosotros() {
   return (
-    <div className="container py-5">
+    <section className="container py-5">
       <div className="row align-items-center g-4 mb-5">
         <div className="col-lg-6">
           <h1>Sobre FJF Airlines</h1>
@@ -44,15 +44,26 @@ function Nosotros() {
       <div className="row g-4">
         {valores.map((valor) => (
           <div className="col-md-4" key={valor.titulo}>
-            <div className="tarjeta p-4 h-100">
+            <article className="tarjeta p-4 h-100">
               <i className={'bi ' + valor.icono + ' fs-2 text-coral'}></i>
               <h5 className="mt-2">{valor.titulo}</h5>
               <p className="text-suave mb-0">{valor.texto}</p>
-            </div>
+            </article>
           </div>
         ))}
       </div>
-    </div>
+
+      <h2 className="mt-5 mb-4">Descubre Chile</h2>
+      <div className="ratio ratio-16x9">
+        <iframe
+          src="https://www.youtube.com/embed/LeWUKSg_s0w"
+          title="Video: Un viaje infinito por Chile"
+          loading="lazy"
+          referrerPolicy="strict-origin-when-cross-origin"
+          allowFullScreen
+        ></iframe>
+      </div>
+    </section>
   )
 }
 

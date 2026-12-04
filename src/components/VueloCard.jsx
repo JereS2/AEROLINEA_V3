@@ -6,7 +6,7 @@ function VueloCard({ vuelo }) {
   const disponibles = asientosDisponibles(vuelo)
 
   return (
-    <div className="tarjeta p-3 p-md-4 h-100">
+    <article className="tarjeta p-3 p-md-4 h-100">
       <div className="d-flex justify-content-between align-items-center mb-3">
         <span className="small text-suave">
           <i className="bi bi-calendar3 me-1"></i>
@@ -37,7 +37,7 @@ function VueloCard({ vuelo }) {
           Ver vuelo
         </Link>
       </div>
-    </div>
+    </article>
   )
 }
 

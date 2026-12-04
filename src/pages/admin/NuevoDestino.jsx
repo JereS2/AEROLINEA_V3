@@ -11,7 +11,7 @@ function NuevoDestino() {
   }
 
   return (
-    <div>
+    <section>
       <Link to="/admin/destinos" className="small text-decoration-none">
         <i className="bi bi-arrow-left me-1"></i>Volver a destinos
       </Link>
@@ -19,7 +19,7 @@ function NuevoDestino() {
       <div className="tarjeta p-4">
         <FormularioDestino onGuardar={guardar} />
       </div>
-    </div>
+    </section>
   )
 }
 

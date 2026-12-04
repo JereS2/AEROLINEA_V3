@@ -15,7 +15,7 @@ function MostrarReserva() {
   const totalPasajes = reserva.total - totalEquipaje
 
   return (
-    <div>
+    <section>
       <Link to="/admin/reservas" className="small text-decoration-none no-imprimir">
         <i className="bi bi-arrow-left me-1"></i>Volver a reservas
       </Link>
@@ -73,7 +73,7 @@ function MostrarReserva() {
           <i className="bi bi-printer me-1"></i>Imprimir boleta
         </button>
       </div>
-    </div>
+    </section>
   )
 }
 

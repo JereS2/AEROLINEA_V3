@@ -18,7 +18,7 @@ function PagoExitoso() {
   }
 
   return (
-    <div className="container py-5">
+    <section className="container py-5">
       <div className="text-center mb-4">
         <i className="bi bi-check-circle-fill display-4 text-success"></i>
         <h1 className="mt-2">¡Compra realizada!</h1>
@@ -36,7 +36,7 @@ function PagoExitoso() {
         </button>
         <Link to="/" className="btn btn-outline-secondary">Volver al inicio</Link>
       </div>
-    </div>
+    </section>
   )
 }
 

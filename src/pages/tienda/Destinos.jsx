@@ -5,7 +5,7 @@ function Destinos() {
   const destinos = obtenerDestinos()
 
   return (
-    <div className="container py-4">
+    <section className="container py-4">
       <div className="mb-4">
         <h1 className="h2 mb-1">Nuestros Destinos</h1>
         <p className="text-suave mb-0">Descubre los increíbles lugares a los que volamos dentro y fuera de Chile.</p>
@@ -22,7 +22,7 @@ function Destinos() {
           </div>
         ))}
       </div>
-    </div>
+    </section>
   )
 }
 

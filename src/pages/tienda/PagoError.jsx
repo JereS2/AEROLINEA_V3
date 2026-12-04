@@ -2,7 +2,7 @@ import { Link } from 'react-router-dom'
 
 function PagoError() {
   return (
-    <div className="container py-5">
+    <section className="container py-5">
       <div className="tarjeta p-5 text-center mx-auto" style={{ maxWidth: 560 }}>
         <i className="bi bi-x-circle-fill display-4 text-danger"></i>
         <h1 className="mt-3">No se pudo realizar el pago</h1>
@@ -14,7 +14,7 @@ function PagoError() {
           <Link to="/reserva" className="btn btn-outline-secondary">Revisar mi reserva</Link>
         </div>
       </div>
-    </div>
+    </section>
   )
 }
 

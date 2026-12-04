@@ -11,7 +11,7 @@ function NuevoUsuario() {
   }
 
   return (
-    <div>
+    <section>
       <Link to="/admin/usuarios" className="small text-decoration-none">
         <i className="bi bi-arrow-left me-1"></i>Volver a usuarios
       </Link>
@@ -19,7 +19,7 @@ function NuevoUsuario() {
       <div className="tarjeta p-4">
         <FormularioUsuario onGuardar={guardar} />
       </div>
-    </div>
+    </section>
   )
 }
 

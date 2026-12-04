@@ -28,7 +28,7 @@ function MiReserva() {
   }
 
   return (
-    <div className="container py-5">
+    <section className="container py-5">
       <h1 className="mb-1">Mi reserva</h1>
       <p className="text-suave mb-4">Elige tus asientos y el equipaje que llevarás.</p>
 
@@ -88,7 +88,7 @@ function MiReserva() {
           )}
         </div>
       </div>
-    </div>
+    </section>
   )
 }
 

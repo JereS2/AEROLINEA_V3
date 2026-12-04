@@ -12,7 +12,7 @@ function Reportes() {
   const ocupacion = [...vuelos].sort((a, b) => porcentajeOcupacion(b) - porcentajeOcupacion(a))
 
   return (
-    <div>
+    <section>
       <h2 className="mb-1">Reportes</h2>
       <p className="text-suave mb-4">Ventas y ocupación calculadas con las reservas guardadas.</p>
 
@@ -76,7 +76,7 @@ function Reportes() {
           </div>
         </div>
       </div>
-    </div>
+    </section>
   )
 }
 
